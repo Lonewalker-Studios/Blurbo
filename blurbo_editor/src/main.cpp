@@ -16,7 +16,11 @@ private:
 	bool needsUpdate;
 
 public:
-	Camera2D(int width, int height) : width{ width } {
+	Camera2D() : Camera2D(640, 480) {
+		// Initialize orthographic projection
+		orthoProjection = glm::ortho(0.f, static_cast<float>(width), 0.f, static_cast<float>(height));
+	}
+	Camera2D(int width, int height) : width{ width }, height{ height }, scale{ 1.f }, position{ glm::vec2{ 0 } }, cameraMatrix{ 1.f }, orthoProjection{ 1.f }, needsUpdate{ true } {
 
 	}
 };
